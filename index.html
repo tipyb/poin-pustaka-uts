@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poin Pustaka</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #13131a;
+    --card2: #1a1a24;
+    --accent: #c8a84b;
+    --accent2: #7c3aed;
+    --text: #f0eeea;
+    --muted: #6b6880;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: rgba(200,168,75,0.15);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+overflow-x: hidden;
+}
+
+body::before {
+content: ‘’;
+position: fixed;
+top: -200px; left: -200px;
+width: 500px; height: 500px;
+background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+pointer-events: none;
+z-index: 0;
+}
+
+body::after {
+content: ‘’;
+position: fixed;
+bottom: -200px; right: -200px;
+width: 500px; height: 500px;
+background: radial-gradient(circle, rgba(200,168,75,0.08) 0%, transparent 70%);
+pointer-events: none;
+z-index: 0;
+}
+
+.app {
+width: 100%;
+max-width: 390px;
+position: relative;
+z-index: 1;
+}
+
+/* SCREEN SYSTEM */
+.screen { display: none; animation: fadeUp 0.4s ease; }
+.screen.active { display: block; }
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADER */
+.header {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 32px;
+}
+
+.logo-mark {
+width: 36px; height: 36px;
+background: linear-gradient(135deg, var(–accent), var(–accent2));
+border-radius: 10px;
+display: flex; align-items: center; justify-content: center;
+font-size: 16px;
+}
+
+.logo-text {
+font-family: ‘Syne’, sans-serif;
+font-weight: 800;
+font-size: 18px;
+letter-spacing: -0.3px;
+}
+
+.logo-text span { color: var(–accent); }
+
+/* CARDS */
+.card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 20px;
+padding: 24px;
+margin-bottom: 16px;
+}
+
+.card-sm {
+background: var(–card2);
+border: 1px solid rgba(255,255,255,0.05);
+border-radius: 16px;
+padding: 18px;
+margin-bottom: 12px;
+}
+
+/* WIFI BADGE */
+.wifi-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 6px 12px;
+border-radius: 20px;
+font-size: 12px;
+font-weight: 500;
+margin-bottom: 28px;
+}
+
+.wifi-badge.connected {
+background: rgba(34,197,94,0.12);
+color: var(–green);
+border: 1px solid rgba(34,197,94,0.2);
+}
+
+.wifi-badge.disconnected {
+background: rgba(239,68,68,0.12);
+color: var(–red);
+border: 1px solid rgba(239,68,68,0.2);
+}
+
+.wifi-dot {
+width: 6px; height: 6px;
+border-radius: 50%;
+background: currentColor;
+animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.4; }
+}
+
+/* GREETING */
+.greeting {
+font-family: ‘Syne’, sans-serif;
+font-size: 22px;
+font-weight: 700;
+line-height: 1.3;
+margin-bottom: 4px;
+}
+
+.greeting span { color: var(–accent); }
+
+.nim-label {
+font-size: 13px;
+color: var(–muted);
+margin-bottom: 24px;
+}
+
+/* POIN DISPLAY */
+.poin-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 20px;
+}
+
+.poin-box {
+background: var(–card2);
+border-radius: 14px;
+padding: 16px;
+border: 1px solid rgba(255,255,255,0.04);
+}
+
+.poin-box.main {
+background: linear-gradient(135deg, rgba(200,168,75,0.15), rgba(124,58,237,0.1));
+border-color: rgba(200,168,75,0.25);
+}
+
+.poin-label {
+font-size: 11px;
+color: var(–muted);
+text-transform: uppercase;
+letter-spacing: 0.8px;
+margin-bottom: 6px;
+}
+
+.poin-value {
+font-family: ‘Syne’, sans-serif;
+font-size: 28px;
+font-weight: 800;
+color: var(–accent);
+line-height: 1;
+}
+
+.poin-value.normal {
+color: var(–text);
+font-size: 22px;
+}
+
+.poin-sub {
+font-size: 11px;
+color: var(–muted);
+margin-top: 2px;
+}
+
+/* PROGRESS BAR */
+.progress-section { margin-bottom: 20px; }
+
+.progress-header {
+display: flex;
+justify-content: space-between;
+font-size: 12px;
+color: var(–muted);
+margin-bottom: 8px;
+}
+
+.progress-track {
+height: 6px;
+background: rgba(255,255,255,0.06);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–accent2), var(–accent));
+border-radius: 10px;
+transition: width 0.8s cubic-bezier(.23,1,.32,1);
+}
+
+.progress-hint {
+font-size: 11px;
+color: var(–muted);
+margin-top: 6px;
+text-align: right;
+}
+
+/* EXPIRED WARNING */
+.expired-bar {
+background: rgba(239,68,68,0.1);
+border: 1px solid rgba(239,68,68,0.2);
+border-radius: 12px;
+padding: 12px 16px;
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 20px;
+font-size: 13px;
+color: #fca5a5;
+}
+
+/* BUTTONS */
+.btn {
+width: 100%;
+padding: 16px;
+border-radius: 14px;
+font-family: ‘Syne’, sans-serif;
+font-size: 15px;
+font-weight: 700;
+border: none;
+cursor: pointer;
+transition: all 0.2s;
+letter-spacing: 0.3px;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+background: linear-gradient(135deg, var(–accent), #e8b84b);
+color: #0a0a0f;
+}
+
+.btn-primary:disabled {
+background: var(–card2);
+color: var(–muted);
+cursor: not-allowed;
+}
+
+.btn-primary:not(:disabled):hover {
+box-shadow: 0 0 24px rgba(200,168,75,0.3);
+}
+
+.btn-outline {
+background: transparent;
+color: var(–text);
+border: 1px solid rgba(255,255,255,0.1);
+margin-top: 10px;
+}
+
+.btn-outline:hover { border-color: rgba(255,255,255,0.2); }
+
+.btn-danger {
+background: rgba(239,68,68,0.1);
+color: #fca5a5;
+border: 1px solid rgba(239,68,68,0.2);
+margin-top: 10px;
+}
+
+/* INPUT */
+.input-group { margin-bottom: 16px; }
+
+.input-label {
+font-size: 12px;
+color: var(–muted);
+text-transform: uppercase;
+letter-spacing: 0.8px;
+margin-bottom: 8px;
+display: block;
+}
+
+input {
+width: 100%;
+background: var(–card2);
+border: 1px solid rgba(255,255,255,0.08);
+border-radius: 12px;
+padding: 14px 16px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 15px;
+color: var(–text);
+outline: none;
+transition: border-color 0.2s;
+}
+
+input:focus { border-color: var(–accent); }
+input::placeholder { color: var(–muted); }
+
+/* TIMER SCREEN */
+.timer-center {
+text-align: center;
+padding: 40px 0 32px;
+}
+
+.timer-ring {
+position: relative;
+width: 180px; height: 180px;
+margin: 0 auto 24px;
+}
+
+.timer-ring svg {
+transform: rotate(-90deg);
+}
+
+.timer-ring-track {
+fill: none;
+stroke: rgba(255,255,255,0.05);
+stroke-width: 6;
+}
+
+.timer-ring-fill {
+fill: none;
+stroke: url(#timerGrad);
+stroke-width: 6;
+stroke-linecap: round;
+stroke-dasharray: 502;
+stroke-dashoffset: 502;
+transition: stroke-dashoffset 1s linear;
+}
+
+.timer-text {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+text-align: center;
+}
+
+.timer-digits {
+font-family: ‘Syne’, sans-serif;
+font-size: 40px;
+font-weight: 800;
+line-height: 1;
+color: var(–text);
+}
+
+.timer-sub {
+font-size: 12px;
+color: var(–muted);
+margin-top: 4px;
+}
+
+.timer-status {
+font-size: 14px;
+color: var(–muted);
+margin-bottom: 8px;
+}
+
+.timer-title {
+font-family: ‘Syne’, sans-serif;
+font-size: 20px;
+font-weight: 700;
+margin-bottom: 6px;
+}
+
+/* HADIAH SCREEN */
+.hadiah-grid {
+display: grid;
+gap: 10px;
+margin-bottom: 16px;
+}
+
+.hadiah-item {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 16px;
+background: var(–card2);
+border-radius: 14px;
+border: 1px solid rgba(255,255,255,0.04);
+transition: border-color 0.2s;
+}
+
+.hadiah-item.unlocked {
+border-color: rgba(200,168,75,0.2);
+background: rgba(200,168,75,0.05);
+}
+
+.hadiah-item.locked { opacity: 0.45; }
+
+.hadiah-icon {
+font-size: 26px;
+width: 44px; height: 44px;
+display: flex; align-items: center; justify-content: center;
+background: rgba(255,255,255,0.04);
+border-radius: 12px;
+flex-shrink: 0;
+}
+
+.hadiah-info { flex: 1; }
+
+.hadiah-name {
+font-weight: 500;
+font-size: 14px;
+margin-bottom: 2px;
+}
+
+.hadiah-poin {
+font-size: 12px;
+color: var(–accent);
+font-weight: 500;
+}
+
+.hadiah-status {
+font-size: 11px;
+padding: 4px 10px;
+border-radius: 20px;
+font-weight: 600;
+}
+
+.hadiah-status.bisa {
+background: rgba(34,197,94,0.15);
+color: var(–green);
+}
+
+.hadiah-status.belum {
+background: rgba(255,255,255,0.05);
+color: var(–muted);
+}
+
+/* RIWAYAT */
+.riwayat-item {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 14px 0;
+border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.riwayat-item:last-child { border-bottom: none; }
+
+.riwayat-left { display: flex; align-items: center; gap: 12px; }
+
+.riwayat-icon {
+width: 36px; height: 36px;
+background: rgba(200,168,75,0.1);
+border-radius: 10px;
+display: flex; align-items: center; justify-content: center;
+font-size: 16px;
+}
+
+.riwayat-title { font-size: 14px; font-weight: 500; }
+.riwayat-date { font-size: 12px; color: var(–muted); }
+
+.riwayat-poin {
+font-family: ‘Syne’, sans-serif;
+font-weight: 700;
+color: var(–accent);
+font-size: 15px;
+}
+
+/* NAV */
+.nav {
+display: flex;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 20px;
+padding: 6px;
+margin-top: 16px;
+gap: 4px;
+}
+
+.nav-btn {
+flex: 1;
+padding: 10px 4px;
+border: none;
+background: none;
+color: var(–muted);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 11px;
+cursor: pointer;
+border-radius: 14px;
+transition: all 0.2s;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+}
+
+.nav-btn .nav-icon { font-size: 18px; }
+
+.nav-btn.active {
+background: rgba(200,168,75,0.12);
+color: var(–accent);
+}
+
+/* SUCCESS */
+.success-center {
+text-align: center;
+padding: 48px 0 32px;
+}
+
+.success-icon {
+font-size: 64px;
+margin-bottom: 20px;
+animation: bounceIn 0.5s cubic-bezier(.23,1,.32,1);
+}
+
+@keyframes bounceIn {
+from { transform: scale(0.4); opacity: 0; }
+to { transform: scale(1); opacity: 1; }
+}
+
+.success-title {
+font-family: ‘Syne’, sans-serif;
+font-size: 24px;
+font-weight: 800;
+margin-bottom: 8px;
+}
+
+.success-sub { color: var(–muted); font-size: 14px; margin-bottom: 32px; }
+
+.poin-earned {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(200,168,75,0.12);
+border: 1px solid rgba(200,168,75,0.25);
+border-radius: 16px;
+padding: 12px 24px;
+font-family: ‘Syne’, sans-serif;
+font-size: 28px;
+font-weight: 800;
+color: var(–accent);
+margin-bottom: 32px;
+}
+
+.section-title {
+font-family: ‘Syne’, sans-serif;
+font-size: 13px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: var(–muted);
+margin-bottom: 14px;
+}
+
+.error-msg {
+color: var(–red);
+font-size: 13px;
+margin-top: 8px;
+display: none;
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+
+  <!-- SCREEN: LOGIN -->
+
+  <div class="screen active" id="screen-login">
+    <div class="header">
+      <div class="logo-mark">📚</div>
+      <div class="logo-text">Poin <span>Pustaka</span></div>
+    </div>
+
+```
+<div class="card">
+  <div style="margin-bottom:24px;">
+    <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px;">Selamat Datang 👋</div>
+    <div style="color:var(--muted);font-size:14px;">Masuk untuk mulai kumpulkan poin</div>
+  </div>
+
+  <div class="input-group">
+    <label class="input-label">Nomor Induk Mahasiswa</label>
+    <input type="text" id="input-nim" placeholder="Contoh: 230101045" maxlength="12">
+  </div>
+
+  <div class="input-group">
+    <label class="input-label">Nama Lengkap</label>
+    <input type="text" id="input-nama" placeholder="Nama sesuai KTM">
+  </div>
+
+  <div id="login-error" class="error-msg">⚠ NIM dan nama tidak boleh kosong</div>
+
+  <button class="btn btn-primary" onclick="doLogin()" style="margin-top:8px;">Masuk</button>
+</div>
+
+<div style="text-align:center;font-size:12px;color:var(--muted);margin-top:16px;">
+  Koneksi WiFi Perpustakaan diperlukan
+</div>
+```
+
+  </div>
+
+  <!-- SCREEN: BERANDA -->
+
+  <div class="screen" id="screen-beranda">
+    <div class="header">
+      <div class="logo-mark">📚</div>
+      <div class="logo-text">Poin <span>Pustaka</span></div>
+    </div>
+
+```
+<div id="wifi-status" class="wifi-badge connected">
+  <div class="wifi-dot"></div>
+  <span id="wifi-text">WiFi Perpustakaan Terhubung</span>
+</div>
+
+<div class="card">
+  <div class="greeting">Halo, <span id="display-nama">--</span> 👋</div>
+  <div class="nim-label" id="display-nim">NIM: --</div>
+
+  <div class="poin-row">
+    <div class="poin-box main">
+      <div class="poin-label">Total Poin</div>
+      <div class="poin-value" id="total-poin">80</div>
+      <div class="poin-sub">dari 100 target</div>
+    </div>
+    <div class="poin-box">
+      <div class="poin-label">Hari Lagi</div>
+      <div class="poin-value normal" id="sisa-hari">12</div>
+      <div class="poin-sub">sebelum expired</div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-header">
+      <span>Progress ke Voucher GoPay Rp10.000</span>
+      <span id="progress-pct">80%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-bar" style="width:80%"></div>
+    </div>
+    <div class="progress-hint" id="progress-hint">Butuh 20 poin lagi 🎯</div>
+  </div>
+
+  <div class="expired-bar" id="expired-warning" style="display:none">
+    ⚠️ Poin hampir hangus! Jangan sampai rugi.
+  </div>
+
+  <button class="btn btn-primary" id="btn-mulai" onclick="goToTimer()">
+    ▶ Mulai Sesi Baca
+  </button>
+  <button class="btn btn-outline" onclick="showScreen('screen-riwayat')">Lihat Riwayat</button>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showTab('beranda',this)">
+    <span class="nav-icon">🏠</span> Beranda
+  </button>
+  <button class="nav-btn" onclick="showTab('hadiah',this)">
+    <span class="nav-icon">🎁</span> Hadiah
+  </button>
+  <button class="nav-btn" onclick="showTab('riwayat',this)">
+    <span class="nav-icon">📋</span> Riwayat
+  </button>
+</div>
+```
+
+  </div>
+
+  <!-- SCREEN: TIMER -->
+
+  <div class="screen" id="screen-timer">
+    <div class="header">
+      <div class="logo-mark">📚</div>
+      <div class="logo-text">Poin <span>Pustaka</span></div>
+    </div>
+
+```
+<div class="card">
+  <div class="timer-center">
+    <div class="timer-title">Sesi Membaca</div>
+    <div class="timer-status" id="timer-status">Timer berjalan...</div>
+
+    <div class="timer-ring">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <defs>
+          <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#7c3aed"/>
+            <stop offset="100%" style="stop-color:#c8a84b"/>
+          </linearGradient>
+        </defs>
+        <circle class="timer-ring-track" cx="90" cy="90" r="80"/>
+        <circle class="timer-ring-fill" id="timer-ring-fill" cx="90" cy="90" r="80"/>
+      </svg>
+      <div class="timer-text">
+        <div class="timer-digits" id="timer-display">30:00</div>
+        <div class="timer-sub">menit tersisa</div>
+      </div>
+    </div>
+
+    <div style="color:var(--muted);font-size:13px;max-width:240px;margin:0 auto;">
+      Tetap di dalam perpustakaan. Jangan tutup halaman ini.
+    </div>
+  </div>
+
+  <button class="btn btn-danger" onclick="batalSesi()">✕ Batalkan Sesi</button>
+</div>
+```
+
+  </div>
+
+  <!-- SCREEN: SUCCESS -->
+
+  <div class="screen" id="screen-success">
+    <div class="header">
+      <div class="logo-mark">📚</div>
+      <div class="logo-text">Poin <span>Pustaka</span></div>
+    </div>
+
+```
+<div class="card">
+  <div class="success-center">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Sesi Selesai!</div>
+    <div class="success-sub">Kamu berhasil membaca 30 menit hari ini</div>
+    <div class="poin-earned">+10 Poin</div>
+  </div>
+
+  <button class="btn btn-primary" onclick="showScreen('screen-beranda');updateUI()">Kembali ke Beranda</button>
+</div>
+```
+
+  </div>
+
+  <!-- SCREEN: HADIAH -->
+
+  <div class="screen" id="screen-hadiah">
+    <div class="header">
+      <div class="logo-mark">📚</div>
+      <div class="logo-text">Poin <span>Pustaka</span></div>
+    </div>
+
+```
+<div class="card">
+  <div class="section-title">Katalog Hadiah</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:20px;">Tukar poin ke pustakawan dengan menunjukkan halaman ini</div>
+
+  <div class="hadiah-grid" id="hadiah-list"></div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" onclick="showTab('beranda',this)">
+    <span class="nav-icon">🏠</span> Beranda
+  </button>
+  <button class="nav-btn active" onclick="showTab('hadiah',this)">
+    <span class="nav-icon">🎁</span> Hadiah
+  </button>
+  <button class="nav-btn" onclick="showTab('riwayat',this)">
+    <span class="nav-icon">📋</span> Riwayat
+  </button>
+</div>
+```
+
+  </div>
+
+  <!-- SCREEN: RIWAYAT -->
+
+  <div class="screen" id="screen-riwayat">
+    <div class="header">
+      <div class="logo-mark">📚</div>
+      <div class="logo-text">Poin <span>Pustaka</span></div>
+    </div>
+
+```
+<div class="card">
+  <div class="section-title">Riwayat Kunjungan</div>
+  <div id="riwayat-list"></div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" onclick="showTab('beranda',this)">
+    <span class="nav-icon">🏠</span> Beranda
+  </button>
+  <button class="nav-btn" onclick="showTab('hadiah',this)">
+    <span class="nav-icon">🎁</span> Hadiah
+  </button>
+  <button class="nav-btn active" onclick="showTab('riwayat',this)">
+    <span class="nav-icon">📋</span> Riwayat
+  </button>
+</div>
+```
+
+  </div>
+
+</div>
+
+<script>
+  // STATE
+  let state = {
+    nama: '',
+    nim: '',
+    poin: 80,
+    sisaHari: 12,
+    sudahBacaHariIni: false,
+    riwayat: [
+      { tanggal: '12 Apr 2025', durasi: '30 menit', poin: 10 },
+      { tanggal: '11 Apr 2025', durasi: '30 menit', poin: 10 },
+      { tanggal: '10 Apr 2025', durasi: '30 menit', poin: 10 },
+      { tanggal: '9 Apr 2025', durasi: '30 menit', poin: 10 },
+      { tanggal: '8 Apr 2025', durasi: '30 menit', poin: 10 },
+    ]
+  };
+
+  const hadiah = [
+    { icon: '💳', nama: 'Voucher GoPay Rp 10.000', poin: 50 },
+    { icon: '📶', nama: 'Paket Data 5GB', poin: 100 },
+    { icon: '💰', nama: 'Voucher GoPay Rp 50.000', poin: 200 },
+    { icon: '🤑', nama: 'Uang Tunai Rp 100.000', poin: 300 },
+  ];
+
+  let timerInterval = null;
+  let timerSeconds = 30 * 60; // 30 menit (ubah ke 5 untuk demo)
+
+  // DEMO: pakai 90 detik supaya bisa dicoba
+  timerSeconds = 90;
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showTab(tab, btn) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (tab === 'beranda') { showScreen('screen-beranda'); updateUI(); }
+    if (tab === 'hadiah') { showScreen('screen-hadiah'); renderHadiah(); }
+    if (tab === 'riwayat') { showScreen('screen-riwayat'); renderRiwayat(); }
+  }
+
+  function doLogin() {
+    const nim = document.getElementById('input-nim').value.trim();
+    const nama = document.getElementById('input-nama').value.trim();
+    const err = document.getElementById('login-error');
+
+    if (!nim || !nama) {
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+    state.nim = nim;
+    state.nama = nama.split(' ')[0];
+    showScreen('screen-beranda');
+    updateUI();
+  }
+
+  function updateUI() {
+    document.getElementById('display-nama').textContent = state.nama || 'Mahasiswa';
+    document.getElementById('display-nim').textContent = 'NIM: ' + (state.nim || '--');
+    document.getElementById('total-poin').textContent = state.poin;
+    document.getElementById('sisa-hari').textContent = state.sisaHari;
+
+    // Progress ke hadiah pertama (50 poin)
+    const target = 50;
+    const pct = Math.min(100, Math.round((state.poin / target) * 100));
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+
+    const kurang = target - state.poin;
+    if (kurang <= 0) {
+      document.getElementById('progress-hint').textContent = '✅ Sudah bisa tukar voucher!';
+    } else {
+      document.getElementById('progress-hint').textContent = 'Butuh ' + kurang + ' poin lagi 🎯';
+    }
+
+    // Expired warning
+    const warn = document.getElementById('expired-warning');
+    warn.style.display = state.sisaHari <= 5 ? 'flex' : 'none';
+
+    // Tombol mulai
+    const btn = document.getElementById('btn-mulai');
+    if (state.sudahBacaHariIni) {
+      btn.disabled = true;
+      btn.textContent = '✅ Sesi hari ini selesai';
+    } else {
+      btn.disabled = false;
+      btn.textContent = '▶ Mulai Sesi Baca';
+    }
+  }
+
+  function goToTimer() {
+    showScreen('screen-timer');
+    startTimer();
+  }
+
+  function startTimer() {
+    let secs = timerSeconds;
+    const total = secs;
+    const circumference = 2 * Math.PI * 80;
+
+    updateTimerDisplay(secs);
+
+    timerInterval = setInterval(() => {
+      secs--;
+      updateTimerDisplay(secs);
+
+      // Ring progress
+      const progress = 1 - (secs / total);
+      const offset = circumference - (progress * circumference);
+      document.getElementById('timer-ring-fill').style.strokeDashoffset = circumference - (progress * circumference);
+
+      if (secs <= 0) {
+        clearInterval(timerInterval);
+        selesaiSesi();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay(secs) {
+    const m = Math.floor(secs / 60).toString().padStart(2, '0');
+    const s = (secs % 60).toString().padStart(2, '0');
+    document.getElementById('timer-display').textContent = m + ':' + s;
+
+    if (secs <= 30) {
+      document.getElementById('timer-status').textContent = 'Hampir selesai! 🔥';
+    }
+  }
+
+  function selesaiSesi() {
+    state.poin += 10;
+    state.sudahBacaHariIni = true;
+    const today = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+    state.riwayat.unshift({ tanggal: today, durasi: '30 menit', poin: 10 });
+    showScreen('screen-success');
+  }
+
+  function batalSesi() {
+    clearInterval(timerInterval);
+    timerSeconds = 90;
+    document.getElementById('timer-ring-fill').style.strokeDashoffset = 502;
+    showScreen('screen-beranda');
+    updateUI();
+  }
+
+  function renderHadiah() {
+    const container = document.getElementById('hadiah-list');
+    container.innerHTML = state.poin >= 50
+      ? '<div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:12px;padding:12px 16px;font-size:13px;color:#86efac;margin-bottom:16px;">✅ Kamu sudah bisa tukar hadiah! Temui pustakawan.</div>'
+      : '';
+
+    hadiah.forEach(h => {
+      const unlocked = state.poin >= h.poin;
+      container.innerHTML += `
+        <div class="hadiah-item ${unlocked ? 'unlocked' : 'locked'}">
+          <div class="hadiah-icon">${h.icon}</div>
+          <div class="hadiah-info">
+            <div class="hadiah-name">${h.nama}</div>
+            <div class="hadiah-poin">${h.poin} poin</div>
+          </div>
+          <div class="hadiah-status ${unlocked ? 'bisa' : 'belum'}">${unlocked ? 'Bisa' : 'Belum'}</div>
+        </div>
+      `;
+    });
+  }
+
+  function renderRiwayat() {
+    const container = document.getElementById('riwayat-list');
+    if (!state.riwayat.length) {
+      container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 0;font-size:14px;">Belum ada riwayat kunjungan</div>';
+      return;
+    }
+    container.innerHTML = state.riwayat.map(r => `
+      <div class="riwayat-item">
+        <div class="riwayat-left">
+          <div class="riwayat-icon">📖</div>
+          <div>
+            <div class="riwayat-title">Sesi Membaca</div>
+            <div class="riwayat-date">${r.tanggal} &bull; ${r.durasi}</div>
+          </div>
+        </div>
+        <div class="riwayat-poin">+${r.poin}</div>
+      </div>
+    `).join('');
+  }
+</script>
+
+</body>
+</html>
